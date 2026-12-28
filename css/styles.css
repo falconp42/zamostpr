@@ -103,16 +103,6 @@ input, textarea, select {
 }
 
 /* ---------- Typography ---------- */
-.section-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: var(--space-4);
-}
-
 .section-title {
   font-family: var(--font-heading);
   font-size: clamp(1.75rem, 4vw, 2.75rem);
@@ -689,7 +679,8 @@ input, textarea, select {
 
 .carousel-slide img {
   max-width: 100%;
-  max-height: 500px;
+  max-height: min(58vh, 560px);
+  width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 0;
@@ -737,29 +728,42 @@ input, textarea, select {
 .carousel-indicators {
   display: flex;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 
 .carousel-indicator {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.carousel-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--color-border);
-  border: none;
-  cursor: pointer;
+  transform: translate(-50%, -50%);
   transition: background var(--trans-fast), transform var(--trans-fast);
-  padding: 0;
 }
 
-.carousel-indicator:hover {
+.carousel-indicator:hover::after {
   background: var(--color-gold-light);
-  transform: scale(1.2);
+  transform: translate(-50%, -50%) scale(1.2);
 }
 
-.carousel-indicator.active {
+.carousel-indicator.active::after {
   background: var(--color-gold);
-  transform: scale(1.3);
+  transform: translate(-50%, -50%) scale(1.3);
 }
 
 @media (max-width: 768px) {
@@ -773,7 +777,7 @@ input, textarea, select {
   }
 
   .carousel-slide img {
-    max-height: 400px;
+    max-height: min(50vh, 420px);
   }
 }
 
@@ -789,7 +793,13 @@ input, textarea, select {
   }
 
   .carousel-slide img {
-    max-height: 300px;
+    max-height: min(42vh, 360px);
+  }
+
+  .approach-visual {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-6);
   }
 }
 
@@ -1489,7 +1499,6 @@ a.contact-item:hover { color: var(--color-navy); }
 
 
 
-  .approach-visual { display: none; }
 }
 
 /* ============================================
