@@ -679,8 +679,7 @@ input, textarea, select {
 
 .carousel-slide img {
   max-width: 100%;
-  max-height: min(58vh, 560px);
-  width: auto;
+  max-height: 500px;
   height: auto;
   object-fit: contain;
   border-radius: 0;
@@ -777,7 +776,7 @@ input, textarea, select {
   }
 
   .carousel-slide img {
-    max-height: min(50vh, 420px);
+    max-height: 400px;
   }
 }
 
@@ -793,7 +792,7 @@ input, textarea, select {
   }
 
   .carousel-slide img {
-    max-height: min(42vh, 360px);
+    max-height: 300px;
   }
 
   .approach-visual {
